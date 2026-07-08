@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard Grupos de Investigación FCA - Convocatoria 2024</title>
+<style>
+:root{
+  --bg:#f7f8fb; --panel:#ffffff; --ink:#111827; --muted:#6b7280; --soft:#e5e7eb;
+  --blue:#1f5eff; --navy:#0f172a; --green:#059669; --amber:#d97706; --red:#dc2626; --violet:#7c3aed;
+  --a1:#102a43; --a:#2563eb; --b:#0f766e; --c:#f59e0b; --z:#ef4444;
+  --shadow: 0 14px 45px rgba(15,23,42,.08); --radius: 22px;
+}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#f7f8fb 0%,#eef3ff 48%,#f9fafb 100%);color:var(--ink);font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;}
+header{padding:32px 36px 18px;position:sticky;top:0;background:rgba(247,248,251,.88);backdrop-filter:blur(14px);z-index:9;border-bottom:1px solid rgba(229,231,235,.7)}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:end}.eyebrow{text-transform:uppercase;letter-spacing:.18em;color:#64748b;font-weight:800;font-size:12px}.title{font-size:34px;line-height:1.04;margin:8px 0 10px;font-weight:900}.subtitle{color:#475569;font-size:15px;max-width:920px;line-height:1.55}.toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.toolbar select,.toolbar input{border:1px solid #d1d5db;background:white;padding:10px 12px;border-radius:14px;box-shadow:0 4px 14px rgba(15,23,42,.04);min-width:170px}.btn{border:0;background:#0f172a;color:white;padding:10px 14px;border-radius:14px;font-weight:700;cursor:pointer}.wrap{padding:24px 36px 48px;max-width:1520px;margin:auto}.grid{display:grid;gap:18px}.kpis{grid-template-columns:repeat(6,1fr)}.card{background:rgba(255,255,255,.94);border:1px solid rgba(226,232,240,.86);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}.kpi .label{font-size:12px;color:#64748b;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.kpi .value{font-size:28px;font-weight:900;margin-top:8px}.kpi .note{font-size:12px;color:#64748b;margin-top:7px;line-height:1.35}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:1.2fr .8fr 1fr}.section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}.section-title h2{margin:0;font-size:20px}.section-title span{color:#64748b;font-size:13px}.barrow{display:grid;grid-template-columns:210px 1fr 70px;gap:12px;align-items:center;margin:9px 0}.barlabel{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bartrack{height:22px;background:#eef2f7;border-radius:999px;overflow:hidden;position:relative}.bar{height:100%;border-radius:999px;background:linear-gradient(90deg,#2563eb,#7c3aed)}.barvalue{font-variant-numeric:tabular-nums;font-size:13px;color:#334155;text-align:right}.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:800}.cat-A1{background:#e0f2fe;color:#0c4a6e}.cat-A{background:#dbeafe;color:#1e3a8a}.cat-B{background:#ccfbf1;color:#134e4a}.cat-C{background:#fef3c7;color:#92400e}.cat-00{background:#fee2e2;color:#991b1b}.pill{display:inline-flex;border:1px solid #e5e7eb;border-radius:999px;padding:5px 8px;margin:3px;color:#475569;background:#fff;font-size:12px}.heatmap{overflow:auto}.hm{border-collapse:separate;border-spacing:0;width:100%;font-size:12px}.hm th{position:sticky;top:0;background:#f8fafc;color:#475569;text-align:left;padding:10px;border-bottom:1px solid #e5e7eb}.hm td{padding:9px;border-bottom:1px solid #eef2f7}.cell{border-radius:10px;text-align:center;font-weight:800;color:white;min-width:66px}.groupcards{grid-template-columns:repeat(3,1fr)}.gcard{position:relative;overflow:hidden}.gcard:before{content:"";position:absolute;right:-60px;top:-70px;width:170px;height:170px;border-radius:999px;background:rgba(37,99,235,.08)}.ghead{display:flex;justify-content:space-between;gap:12px}.gname{font-weight:900;font-size:16px}.dir{font-size:12px;color:#64748b;margin-top:4px}.gmetric{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.metricbox{background:#f8fafc;border:1px solid #eef2f7;padding:10px;border-radius:14px}.metricbox b{display:block;font-size:18px}.metricbox span{font-size:11px;color:#64748b;text-transform:uppercase;font-weight:800}.alert{display:flex;align-items:flex-start;gap:8px;background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:9px;margin:6px 0;color:#9a3412;font-size:12px}.good{background:#ecfdf5;border-color:#bbf7d0;color:#065f46}.routegrid{grid-template-columns:repeat(5,1fr)}.route{min-height:270px}.priority{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;font-weight:900}.route h3{margin:8px 0 10px;font-size:16px}.route p{font-size:13px;color:#475569;line-height:1.45}.route ul{padding-left:18px;color:#334155;font-size:12.5px;line-height:1.42}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{padding:10px;border-bottom:1px solid #eef2f7;text-align:left}.table th{color:#64748b;text-transform:uppercase;font-size:11px;letter-spacing:.08em}.sparkline{width:100%;height:58px;display:block}.foot{color:#64748b;font-size:12px;line-height:1.5;margin-top:24px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{font-size:12px}.mini strong{font-size:18px}.legend{display:flex;gap:8px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:99px;margin-right:5px}
+@media(max-width:1200px){.kpis{grid-template-columns:repeat(3,1fr)}.groupcards{grid-template-columns:repeat(2,1fr)}.routegrid{grid-template-columns:repeat(2,1fr)}.hero,.two,.three{grid-template-columns:1fr}.toolbar{justify-content:flex-start}}
+@media(max-width:720px){header,.wrap{padding-left:16px;padding-right:16px}.kpis,.groupcards,.routegrid{grid-template-columns:1fr}.title{font-size:27px}.barrow{grid-template-columns:1fr}.barvalue{text-align:left}.hm{font-size:11px}}
+@media print{header{position:static}.toolbar,.btn{display:none}.card{box-shadow:none}.wrap{max-width:none}.groupcards{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Facultad de Ciencias de la Administración · Convocatoria 957 de 2024</div>
+      <div class="title">Dashboard consolidado de grupos de investigación</div>
+      <div class="subtitle">Lectura ejecutiva de categorías, Indicador de Grupo, brechas por indicador, alertas de candados y rutas recomendadas conjuntas. La información se basa en los reportes oficiales cargados por grupo y se presenta como apoyo para planeación interna.</div>
+    </div>
+    <div class="toolbar">
+      <select id="catFilter" onchange="render()"><option value="all">Todas las categorías</option><option>A1</option><option>A</option><option>B</option><option>C</option><option value="00">Sin categoría</option></select>
+      <input id="search" placeholder="Buscar grupo o director" oninput="render()" />
+      <button class="btn" onclick="window.print()">Exportar / imprimir</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="grid kpis" id="kpis"></section>
+  <section class="section-title"><h2>Resultado general de la convocatoria 2024</h2><span id="resultNote"></span></section>
+  <section class="grid three">
+    <div class="card"><h3>Ranking por Indicador de Grupo</h3><div id="ranking"></div></div>
+    <div class="card"><h3>Distribución por categoría</h3><div id="cats"></div><div class="legend" style="margin-top:12px"><span><i style="background:#102a43"></i>A1</span><span><i style="background:#2563eb"></i>A</span><span><i style="background:#0f766e"></i>B</span><span><i style="background:#f59e0b"></i>C</span><span><i style="background:#ef4444"></i>Sin categoría</span></div></div>
+    <div class="card"><h3>Lectura estratégica</h3><div id="narrative"></div></div>
+  </section>
+  <section class="section-title"><h2>Mapa de calor por indicador</h2><span>Índices normalizados contra el valor máximo del área</span></section>
+  <section class="card heatmap"><table class="hm" id="heatmap"></table></section>
+  <section class="section-title"><h2>Rutas recomendadas conjuntas</h2><span>Frentes transversales para planeación y seguimiento</span></section>
+  <section class="grid routegrid" id="routes"></section>
+  <section class="section-title"><h2>Ficha por grupo</h2><span>Alertas, brechas y recomendación principal</span></section>
+  <section class="grid groupcards" id="groupCards"></section>
+  <section class="section-title"><h2>Base ejecutiva consolidada</h2><span>Tabla exportable por copia</span></section>
+  <section class="card"><table class="table" id="table"></table></section>
+  <section class="foot">
+    <b>Notas metodológicas.</b> La categoría oficial corresponde a los reportes de MinCiencias cargados para cada grupo. La “categoría por IG” es una lectura técnica del Indicador de Grupo frente a los umbrales del área y no sustituye la revisión de condiciones habilitantes. Las rutas recomendadas deben validarse con soportes, responsables y evidencia institucional antes de convertirlas en compromisos formales.
+  </section>
+</main>
+<script id="data" type="application/json">{
+  "generated_at": "2026-07-08",
+  "title": "Dashboard consolidado de grupos de investigación - Convocatoria 957 de 2024",
+  "maximos": {
+    "Nc.Top": 6398.716628268836,
+    "Nc.A": 9877.914813645175,
+    "Nc.B": 5076.3393441698945,
+    "AP": 9721.447967142269,
+    "DPC": 24652.41250694933,
+    "Fr.A": 3353.0578515198654,
+    "Fr.B": 4731.160702605244,
+    "Cohesión": 5.857142857,
+    "Cooperación": 9.666666667
+  },
+  "ponderaciones": {
+    "Nc.Top": 3.7,
+    "Nc.A": 2.3,
+    "Nc.B": 0.4,
+    "AP": 1.5,
+    "DPC": 0.5,
+    "Fr.A": 1.0,
+    "Fr.B": 0.2,
+    "Cohesión": 0.1,
+    "Cooperación": 0.3
+  },
+  "indicadores": [
+    "Nc.Top",
+    "Nc.A",
+    "Nc.B",
+    "AP",
+    "DPC",
+    "Fr.A",
+    "Fr.B",
+    "Cohesión",
+    "Cooperación"
+  ],
+  "display": {
+    "Nc.Top": "Nuevo conocimiento TOP",
+    "Nc.A": "Nuevo conocimiento Tipo A",
+    "Nc.B": "Nuevo conocimiento Tipo B",
+    "AP": "Apropiación social",
+    "DPC": "Divulgación pública de la ciencia",
+    "Fr.A": "Formación Tipo A",
+    "Fr.B": "Formación Tipo B",
+    "Cohesión": "Cohesión",
+    "Cooperación": "Colaboración / cooperación"
+  },
+  "thresholds": {
+    "C": 0.0,
+    "B": 0.32476010463020044,
+    "A": 0.6423556181959735,
+    "A1": 1.166397153232658
+  },
+  "groups": [
+    {
+      "id": "calidad",
+      "nombre": "Calidad y Productividad en las Organizaciones",
+      "nombre_corto": "Calidad y Productividad",
+      "director": "HENRY ALBERTO MOSQUERA ABADIA",
+      "categoria": "C",
+      "ig": 0.3144508314994501,
+      "fuente": "1.1 Calidad y productividad en las organizaciones_indicador productos.pdf",
+      "vals": {
+        "Nc.Top": 150.7886569685436,
+        "Nc.A": 420.820079326641,
+        "Nc.B": 72.71148652914398,
+        "AP": 0,
+        "DPC": 2198.3234179702076,
+        "Fr.A": 91.16077839697729,
+        "Fr.B": 830.2845134360721,
+        "Cohesión": 0.230769231,
+        "Cooperación": 0.41025641
+      },
+      "productos": {
+        "Nc.Top": 2,
+        "Nc.A": 15,
+        "Nc.B": 6,
+        "AP": 0,
+        "DPC": 25,
+        "Fr.A": 1,
+        "Fr.B": 43
+      },
+      "indices": {
+        "Nc.Top": 0.02356545315702459,
+        "Nc.A": 0.04260211666791534,
+        "Nc.B": 0.014323606362654246,
+        "AP": 0.0,
+        "DPC": 0.08917275002397906,
+        "Fr.A": 0.02718735626814675,
+        "Fr.B": 0.17549277347076173,
+        "Cohesión": 0.039399624805839015,
+        "Cooperación": 0.04244031827439861
+      },
+      "contribuciones": {
+        "Nc.Top": 0.087192176680991,
+        "Nc.A": 0.09798486833620529,
+        "Nc.B": 0.005729442545061698,
+        "AP": 0.0,
+        "DPC": 0.04458637501198953,
+        "Fr.A": 0.02718735626814675,
+        "Fr.B": 0.035098554694152344,
+        "Cohesión": 0.003939962480583902,
+        "Cooperación": 0.012732095482319584
+      },
+      "categoria_por_ig": "C por IG",
+      "siguiente": {
+        "target": "B",
+        "gap": 0.010309273130750363,
+        "threshold": 0.32476010463020044
+      },
+      "alertas": [
+        "AP en cero",
+        "TOP bajo frente al área"
+      ],
+      "ruta": {
+        "headline": "Ruta hacia B con acciones de impacto rápido y validación de habilitantes",
+        "action": "Asegurar candados, fortalecer TOP/A y resolver vacíos en AP o Formación Tipo A.",
+        "alerts": [
+          "AP en cero",
+          "TOP bajo frente al área"
+        ],
+        "gaps": [
+          "diseñar productos verificables de apropiación social con evidencia, actores externos y trazabilidad",
+          "priorizar productos TOP/A, especialmente artículos de mayor visibilidad y libros/capítulos cuando el modelo los reconozca",
+          "incrementar cohesión mediante coautorías internas, productos colectivos y proyectos compartidos"
+        ],
+        "top_contributors": [
+          {
+            "indicator": "Nuevo conocimiento Tipo A",
+            "value": 0.098
+          },
+          {
+            "indicator": "Nuevo conocimiento TOP",
+            "value": 0.0872
+          },
+          {
+            "indicator": "Divulgación pública de la ciencia",
+            "value": 0.0446
+          }
+        ]
+      },
+      "sum_productos": 92
+    },
+    {
+      "id": "gve",
+      "nombre": "GRUPO DE INVESTIGACION EN GENERACION DE VALOR ECONOMICO",
+      "nombre_corto": "Generación de Valor Económico",
+      "director": "JORGE ALBERTO RIVERA GODOY",
+      "categoria": "C",
+      "ig": 0.3602918690903072,
+      "fuente": "2.1 Generación de Valor Económico_indicador productos.pdf",
+      "vals": {
+        "Nc.Top": 287.44723230672685,
+        "Nc.A": 419.1770286257932,
+        "Nc.B": 290.07117112376073,
+        "AP": 0,
+        "DPC": 2326.5145644996237,
+        "Fr.A": 0,
+        "Fr.B": 330.5884534023513,
+        "Cohesión": 0.3561643835616438,
+        "Cooperación": 0.2054794520547945
+      },
+      "productos": {
+        "Nc.Top": 4,
+        "Nc.A": 16,
+        "Nc.B": 27,
+        "AP": 0,
+        "DPC": 38,
+        "Fr.A": 0,
+        "Fr.B": 29
+      },
+      "indices": {
+        "Nc.Top": 0.044922638242302554,
+        "Nc.A": 0.04243578088431675,
+        "Nc.B": 0.05714180070662602,
+        "AP": 0.0,
+        "DPC": 0.0943726932949786,
+        "Fr.A": 0.0,
+        "Fr.B": 0.06987470394322277,
+        "Cohesión": 0.06080855329249549,
+        "Cooperación": 0.021256495039418174
+      },
+      "contribuciones": {
+        "Nc.Top": 0.16621376149651945,
+        "Nc.A": 0.09760229603392852,
+        "Nc.B": 0.02285672028265041,
+        "AP": 0.0,
+        "DPC": 0.0471863466474893,
+        "Fr.A": 0.0,
+        "Fr.B": 0.013974940788644556,
+        "Cohesión": 0.006080855329249549,
+        "Cooperación": 0.006376948511825452
+      },
+      "categoria_por_ig": "B por IG",
+      "siguiente": {
+        "target": "B",
+        "gap": 0,
+        "threshold": 0.32476010463020044
+      },
+      "alertas": [
+        "AP en cero",
+        "Formación Tipo A en cero",
+        "TOP bajo frente al área"
+      ],
+      "ruta": {
+        "headline": "Ruta hacia B con acciones de impacto rápido y validación de habilitantes",
+        "action": "Asegurar candados, fortalecer TOP/A y resolver vacíos en AP o Formación Tipo A.",
+        "alerts": [
+          "AP en cero",
+          "Formación Tipo A en cero",
+          "TOP bajo frente al área"
+        ],
+        "gaps": [
+          "diseñar productos verificables de apropiación social con evidencia, actores externos y trazabilidad",
+          "activar Formación Tipo A mediante tesis doctorales, acompañamientos posgraduales y articulación con proyectos",
+          "priorizar productos TOP/A, especialmente artículos de mayor visibilidad y libros/capítulos cuando el modelo los reconozca"
+        ],
+        "top_contributors": [
+          {
+            "indicator": "Nuevo conocimiento TOP",
+            "value": 0.1662
+          },
+          {
+            "indicator": "Nuevo conocimiento Tipo A",
+            "value": 0.0976
+          },
+          {
+            "indicator": "Divulgación pública de la ciencia",
+            "value": 0.0472
+          }
+        ]
+      },
+      "sum_productos": 114
+    },
+    {
+      "id": "gpp",
+      "nombre": "Gestión y Políticas Públicas",
+      "nombre_corto": "Gestión y Políticas Públicas",
+      "director": "RAUL ANDRES TABARQUINO MUNOZ",
+      "categoria": "A",
+      "ig": 0.9703209692350612,
+      "fuente": "3.1 Gestión y Politicas Públicas_indicador productos.pdf",
+      "vals": {
+        "Nc.Top": 684.914227466634,
+        "Nc.A": 927.8554435438689,
+        "Nc.B": 199.6110291447888,
+        "AP": 672.9444732424258,
+        "DPC": 2979.531879507838,
+        "Fr.A": 328.1788022291182,
+        "Fr.B": 1531.5058121545967,
+        "Cohesión": 0.288888889,
+        "Cooperación": 0.344444444
+      },
+      "productos": {
+        "Nc.Top": 4,
+        "Nc.A": 23,
+        "Nc.B": 18,
+        "AP": 2,
+        "DPC": 37,
+        "Fr.A": 2,
+        "Fr.B": 62
+      },
+      "indices": {
+        "Nc.Top": 0.10703931229596217,
+        "Nc.A": 0.09393231881916475,
+        "Nc.B": 0.03932184505632771,
+        "AP": 0.06922265855013834,
+        "DPC": 0.12086167545135512,
+        "Fr.A": 0.0978744825653283,
+        "Fr.B": 0.3237061491720759,
+        "Cohesión": 0.04932249324510542,
+        "Cooperación": 0.03563218386084027
+      },
+      "contribuciones": {
+        "Nc.Top": 0.39604545549506004,
+        "Nc.A": 0.2160443332840789,
+        "Nc.B": 0.015728738022531084,
+        "AP": 0.10383398782520752,
+        "DPC": 0.06043083772567756,
+        "Fr.A": 0.0978744825653283,
+        "Fr.B": 0.06474122983441519,
+        "Cohesión": 0.004932249324510542,
+        "Cooperación": 0.010689655158252081
+      },
+      "categoria_por_ig": "A por IG",
+      "siguiente": {
+        "target": "A1",
+        "gap": 0.19607618399759685,
+        "threshold": 1.166397153232658
+      },
+      "alertas": [],
+      "ruta": {
+        "headline": "Ruta hacia A1 con énfasis en TOP y balance estratégico",
+        "action": "Elevar productos TOP/A, fortalecer AP y conservar Formación Tipo A y cohesión.",
+        "alerts": [],
+        "gaps": [],
+        "top_contributors": [
+          {
+            "indicator": "Nuevo conocimiento TOP",
+            "value": 0.396
+          },
+          {
+            "indicator": "Nuevo conocimiento Tipo A",
+            "value": 0.216
+          },
+          {
+            "indicator": "Apropiación social",
+            "value": 0.1038
+          }
+        ]
+      },
+      "sum_productos": 148
+    },
+    {
+      "id": "gypro",
+      "nombre": "Gestión y Evaluación de Programas y Proyectos",
+      "nombre_corto": "GYEPRO",
+      "director": "ALVARO PIO GOMEZ OLAYA",
+      "categoria": "B",
+      "ig": 0.5552876318636626,
+      "fuente": "4. GYEPRO_Indicador grupo y productos.pdf",
+      "vals": {
+        "Nc.Top": 251.314428280906,
+        "Nc.A": 563.083740677861,
+        "Nc.B": 141.63538592473375,
+        "AP": 0,
+        "DPC": 4463.771891770919,
+        "Fr.A": 328.1788022291182,
+        "Fr.B": 1549.7508337664995,
+        "Cohesión": 0.383561644,
+        "Cooperación": 0.232876712
+      },
+      "productos": {
+        "Nc.Top": 2,
+        "Nc.A": 21,
+        "Nc.B": 13,
+        "AP": 0,
+        "DPC": 59,
+        "Fr.A": 2,
+        "Fr.B": 65
+      },
+      "indices": {
+        "Nc.Top": 0.03927575526170765,
+        "Nc.A": 0.05700431227651682,
+        "Nc.B": 0.02790108704757889,
+        "AP": 0.0,
+        "DPC": 0.18106835955761388,
+        "Fr.A": 0.0978744825653283,
+        "Fr.B": 0.32756250129341813,
+        "Cohesión": 0.06548613434306062,
+        "Cooperación": 0.024090694343996875
+      },
+      "contribuciones": {
+        "Nc.Top": 0.14532029446831832,
+        "Nc.A": 0.13110991823598867,
+        "Nc.B": 0.011160434819031556,
+        "AP": 0.0,
+        "DPC": 0.09053417977880694,
+        "Fr.A": 0.0978744825653283,
+        "Fr.B": 0.06551250025868363,
+        "Cohesión": 0.0065486134343060625,
+        "Cooperación": 0.007227208303199062
+      },
+      "categoria_por_ig": "B por IG",
+      "siguiente": {
+        "target": "A",
+        "gap": 0.08706798633231094,
+        "threshold": 0.6423556181959735
+      },
+      "alertas": [
+        "AP en cero",
+        "TOP bajo frente al área"
+      ],
+      "ruta": {
+        "headline": "Ruta hacia A con cierre de brechas selectivas",
+        "action": "Combinar crecimiento en Nuevo Conocimiento, AP/DPC y Formación Tipo A con validación de candados.",
+        "alerts": [
+          "AP en cero",
+          "TOP bajo frente al área"
+        ],
+        "gaps": [
+          "diseñar productos verificables de apropiación social con evidencia, actores externos y trazabilidad",
+          "priorizar productos TOP/A, especialmente artículos de mayor visibilidad y libros/capítulos cuando el modelo los reconozca"
+        ],
+        "top_contributors": [
+          {
+            "indicator": "Nuevo conocimiento TOP",
+            "value": 0.1453
+          },
+          {
+            "indicator": "Nuevo conocimiento Tipo A",
+            "value": 0.1311
+          },
+          {
+            "indicator": "Formación Tipo A",
+            "value": 0.0979
+          }
+        ]
+      },
+      "sum_productos": 162
+    },
+    {
+      "id": "humanismo",
+      "nombre": "Grupo Humanismo y Gestión",
+      "nombre_corto": "Humanismo y Gestión",
+      "director": "CARLOS HERNAN GONZALEZ CAMPO",
+      "categoria": "A",
+      "ig": 1.348434730652691,
+      "fuente": "5.1 Humanismo y Gestión_Indicador productos..pdf",
+      "vals": {
+        "Nc.Top": 858.6240890463116,
+        "Nc.A": 1619.8786123537848,
+        "Nc.B": 196.60150943896232,
+        "AP": 0,
+        "DPC": 2934.967576564047,
+        "Fr.A": 1030.7326336929702,
+        "Fr.B": 1546.130291560054,
+        "Cohesión": 0.73853211,
+        "Cooperación": 0.463302752
+      },
+      "productos": {
+        "Nc.Top": 11,
+        "Nc.A": 82,
+        "Nc.B": 19,
+        "AP": 0,
+        "DPC": 44,
+        "Fr.A": 10,
+        "Fr.B": 193
+      },
+      "indices": {
+        "Nc.Top": 0.1341869219919825,
+        "Nc.A": 0.16398993541796023,
+        "Nc.B": 0.03872899270706881,
+        "AP": 0.0,
+        "DPC": 0.11905396989997231,
+        "Fr.A": 0.30740079036386514,
+        "Fr.B": 0.3267972467535646,
+        "Cohesión": 0.12609084805185586,
+        "Cooperación": 0.04792787089489904
+      },
+      "contribuciones": {
+        "Nc.Top": 0.4964916113703353,
+        "Nc.A": 0.37717685146130847,
+        "Nc.B": 0.015491597082827525,
+        "AP": 0.0,
+        "DPC": 0.05952698494998616,
+        "Fr.A": 0.30740079036386514,
+        "Fr.B": 0.06535944935071292,
+        "Cohesión": 0.012609084805185586,
+        "Cooperación": 0.014378361268469711
+      },
+      "categoria_por_ig": "A1 por IG",
+      "siguiente": {
+        "target": "A1",
+        "gap": 0,
+        "threshold": 1.166397153232658
+      },
+      "alertas": [
+        "AP en cero"
+      ],
+      "ruta": {
+        "headline": "Ruta hacia A1 con énfasis en TOP y balance estratégico",
+        "action": "Elevar productos TOP/A, fortalecer AP y conservar Formación Tipo A y cohesión.",
+        "alerts": [
+          "AP en cero"
+        ],
+        "gaps": [
+          "diseñar productos verificables de apropiación social con evidencia, actores externos y trazabilidad"
+        ],
+        "top_contributors": [
+          {
+            "indicator": "Nuevo conocimiento TOP",
+            "value": 0.4965
+          },
+          {
+            "indicator": "Nuevo conocimiento Tipo A",
+            "value": 0.3772
+          },
+          {
+            "indicator": "Formación Tipo A",
+            "value": 0.3074
+          }
+        ]
+      },
+      "sum_productos": 359
+    },
+    {
+      "id": "turismo",
+      "nombre": "Grupo de Investigación de Turismo y Sostenibilidad",
+      "nombre_corto": "Turismo y Sostenibilidad",
+      "director": "ALEXANDER ZUNIGA COLLAZOS",
+      "categoria": "00",
+      "ig": 1.0404261867737583,
+      "fuente": "6.1 Turismo y sostenibilidad_indicador productos.pdf",
+      "vals": {
+        "Nc.Top": 1514.500597004077,
+        "Nc.A": 384.5143010338384,
+        "Nc.B": 0,
+        "AP": 0,
+        "DPC": 1524.9237972318797,
+        "Fr.A": 0,
+        "Fr.B": 311.9162312519754,
+        "Cohesión": 0,
+        "Cooperación": 1
+      },
+      "productos": {
+        "Nc.Top": 3,
+        "Nc.A": 2,
+        "Nc.B": 0,
+        "AP": 0,
+        "DPC": 3,
+        "Fr.A": 0,
+        "Fr.B": 2
+      },
+      "indices": {
+        "Nc.Top": 0.23668818061315258,
+        "Nc.A": 0.03892666704340042,
+        "Nc.B": 0.0,
+        "AP": 0.0,
+        "DPC": 0.06185698039905892,
+        "Fr.A": 0.0,
+        "Fr.B": 0.06592805674096353,
+        "Cohesión": 0.0,
+        "Cooperación": 0.10344827585850179
+      },
+      "contribuciones": {
+        "Nc.Top": 0.8757462682686646,
+        "Nc.A": 0.08953133419982096,
+        "Nc.B": 0.0,
+        "AP": 0.0,
+        "DPC": 0.03092849019952946,
+        "Fr.A": 0.0,
+        "Fr.B": 0.013185611348192705,
+        "Cohesión": 0.0,
+        "Cooperación": 0.031034482757550535
+      },
+      "categoria_por_ig": "A por IG",
+      "siguiente": {
+        "target": "A numérico + candados",
+        "gap": 0,
+        "threshold": 0
+      },
+      "alertas": [
+        "AP en cero",
+        "Formación Tipo A en cero",
+        "Cohesión en cero",
+        "Categoría no obtenida: revisar candados"
+      ],
+      "ruta": {
+        "headline": "Ruta de recuperación de categoría: primero candados, luego crecimiento",
+        "action": "Revisar requisitos habilitantes, cohesión, formación y evidencias antes de proyectar ascenso.",
+        "alerts": [
+          "AP en cero",
+          "Formación Tipo A en cero",
+          "Cohesión en cero",
+          "Categoría no obtenida: revisar candados"
+        ],
+        "gaps": [
+          "diseñar productos verificables de apropiación social con evidencia, actores externos y trazabilidad",
+          "activar Formación Tipo A mediante tesis doctorales, acompañamientos posgraduales y articulación con proyectos",
+          "incrementar cohesión mediante coautorías internas, productos colectivos y proyectos compartidos"
+        ],
+        "top_contributors": [
+          {
+            "indicator": "Nuevo conocimiento TOP",
+            "value": 0.8757
+          },
+          {
+            "indicator": "Nuevo conocimiento Tipo A",
+            "value": 0.0895
+          },
+          {
+            "indicator": "Colaboración / cooperación",
+            "value": 0.031
+          }
+        ]
+      },
+      "sum_productos": 10
+    },
+    {
+      "id": "gidei",
+      "nombre": "GRUPO DE INVESTIGACIÓN EN DESARROLLO EMPRESARIAL E INNOVACIÓN GIDEI",
+      "nombre_corto": "GIDEI",
+      "director": "CARLOS ALBERTO ARANGO PASTRANA",
+      "categoria": "00",
+      "ig": 0.20008516021537293,
+      "fuente": "7.1 Desarrollo e Innovación Empresarial_Indicador productos.pdf",
+      "vals": {
+        "Nc.Top": 0,
+        "Nc.A": 359.65955707366527,
+        "Nc.B": 0,
+        "AP": 0,
+        "DPC": 2033.5230380339406,
+        "Fr.A": 0,
+        "Fr.B": 473.3258041089535,
+        "Cohesión": 0.5,
+        "Cooperación": 1.5
+      },
+      "productos": {
+        "Nc.Top": 0,
+        "Nc.A": 2,
+        "Nc.B": 0,
+        "AP": 0,
+        "DPC": 5,
+        "Fr.A": 0,
+        "Fr.B": 8
+      },
+      "indices": {
+        "Nc.Top": 0.0,
+        "Nc.A": 0.036410473653491926,
+        "Nc.B": 0.0,
+        "AP": 0.0,
+        "DPC": 0.08248779049355537,
+        "Fr.A": 0.0,
+        "Fr.B": 0.10004433031588074,
+        "Cohesión": 0.08536585366061868,
+        "Cooperación": 0.15517241378775268
+      },
+      "contribuciones": {
+        "Nc.Top": 0.0,
+        "Nc.A": 0.08374408940303142,
+        "Nc.B": 0.0,
+        "AP": 0.0,
+        "DPC": 0.041243895246777684,
+        "Fr.A": 0.0,
+        "Fr.B": 0.02000886606317615,
+        "Cohesión": 0.008536585366061868,
+        "Cooperación": 0.0465517241363258
+      },
+      "categoria_por_ig": "C por IG",
+      "siguiente": {
+        "target": "C numérico + candados",
+        "gap": 0,
+        "threshold": 0
+      },
+      "alertas": [
+        "AP en cero",
+        "Formación Tipo A en cero",
+        "TOP en cero",
+        "Categoría no obtenida: revisar candados"
+      ],
+      "ruta": {
+        "headline": "Ruta de recuperación de categoría: primero candados, luego crecimiento",
+        "action": "Revisar requisitos habilitantes, cohesión, formación y evidencias antes de proyectar ascenso.",
+        "alerts": [
+          "AP en cero",
+          "Formación Tipo A en cero",
+          "TOP en cero",
+          "Categoría no obtenida: revisar candados"
+        ],
+        "gaps": [
+          "diseñar productos verificables de apropiación social con evidencia, actores externos y trazabilidad",
+          "activar Formación Tipo A mediante tesis doctorales, acompañamientos posgraduales y articulación con proyectos",
+          "priorizar productos TOP/A, especialmente artículos de mayor visibilidad y libros/capítulos cuando el modelo los reconozca"
+        ],
+        "top_contributors": [
+          {
+            "indicator": "Nuevo conocimiento Tipo A",
+            "value": 0.0837
+          },
+          {
+            "indicator": "Colaboración / cooperación",
+            "value": 0.0466
+          },
+          {
+            "indicator": "Divulgación pública de la ciencia",
+            "value": 0.0412
+          }
+        ]
+      },
+      "sum_productos": 15
+    },
+    {
+      "id": "prevision",
+      "nombre": "Previsión y Pensamiento Estratégico",
+      "nombre_corto": "Previsión y Pensamiento Estratégico",
+      "director": "BENJAMIN BETANCOURT GUERRERO",
+      "categoria": "A",
+      "ig": 1.0279194474554565,
+      "fuente": "8.1 Previsión y Pensamiento Estratégico_indicador productos.pdf",
+      "vals": {
+        "Nc.Top": 840.7660356961234,
+        "Nc.A": 724.1141909413952,
+        "Nc.B": 272.89142555943124,
+        "AP": 0,
+        "DPC": 3685.2549744974963,
+        "Fr.A": 560.8922801672977,
+        "Fr.B": 1911.5600908144436,
+        "Cohesión": 0.397849462,
+        "Cooperación": 0.709677419
+      },
+      "productos": {
+        "Nc.Top": 10,
+        "Nc.A": 26,
+        "Nc.B": 17,
+        "AP": 0,
+        "DPC": 55,
+        "Fr.A": 3,
+        "Fr.B": 111
+      },
+      "indices": {
+        "Nc.Top": 0.1313960415095912,
+        "Nc.A": 0.07330638141777826,
+        "Nc.B": 0.053757522312381116,
+        "AP": 0.0,
+        "DPC": 0.1494886138814467,
+        "Fr.A": 0.16727784160152737,
+        "Fr.B": 0.40403617864044034,
+        "Cohesión": 0.06792551790409573,
+        "Cooperación": 0.07341490541126157
+      },
+      "contribuciones": {
+        "Nc.Top": 0.48616535358548746,
+        "Nc.A": 0.16860467726088998,
+        "Nc.B": 0.02150300892495245,
+        "AP": 0.0,
+        "DPC": 0.07474430694072336,
+        "Fr.A": 0.16727784160152737,
+        "Fr.B": 0.08080723572808807,
+        "Cohesión": 0.006792551790409574,
+        "Cooperación": 0.02202447162337847
+      },
+      "categoria_por_ig": "A por IG",
+      "siguiente": {
+        "target": "A1",
+        "gap": 0.13847770577720153,
+        "threshold": 1.166397153232658
+      },
+      "alertas": [
+        "AP en cero"
+      ],
+      "ruta": {
+        "headline": "Ruta hacia A1 con énfasis en TOP y balance estratégico",
+        "action": "Elevar productos TOP/A, fortalecer AP y conservar Formación Tipo A y cohesión.",
+        "alerts": [
+          "AP en cero"
+        ],
+        "gaps": [
+          "diseñar productos verificables de apropiación social con evidencia, actores externos y trazabilidad"
+        ],
+        "top_contributors": [
+          {
+            "indicator": "Nuevo conocimiento TOP",
+            "value": 0.4862
+          },
+          {
+            "indicator": "Nuevo conocimiento Tipo A",
+            "value": 0.1686
+          },
+          {
+            "indicator": "Formación Tipo A",
+            "value": 0.1673
+          }
+        ]
+      },
+      "sum_productos": 222
+    },
+    {
+      "id": "npa",
+      "nombre": "Nuevo Pensamiento Administrativo",
+      "nombre_corto": "Nuevo Pensamiento Administrativo",
+      "director": "GREGORIO ANTONIO GIRALDO GARCES",
+      "categoria": "B",
+      "ig": 0.5079379738033707,
+      "fuente": "9.1 Nuevo Pensamiento Administrativo_Indicador productos.pdf",
+      "vals": {
+        "Nc.Top": 200.29708893678384,
+        "Nc.A": 259.98376404418696,
+        "Nc.B": 101.46037246167629,
+        "AP": 0,
+        "DPC": 3320.85813759326,
+        "Fr.A": 619.8932930994456,
+        "Fr.B": 1094.2248128567994,
+        "Cohesión": 0.177777778,
+        "Cooperación": 0.711111111
+      },
+      "productos": {
+        "Nc.Top": 2,
+        "Nc.A": 8,
+        "Nc.B": 8,
+        "AP": 0,
+        "DPC": 52,
+        "Fr.A": 3,
+        "Fr.B": 81
+      },
+      "indices": {
+        "Nc.Top": 0.03130269717710158,
+        "Nc.A": 0.026319700964119477,
+        "Nc.B": 0.01998691686721104,
+        "AP": 0.0,
+        "DPC": 0.1347072274024757,
+        "Fr.A": 0.18487402262339792,
+        "Fr.B": 0.23128041544948102,
+        "Cohesión": 0.030352303561715907,
+        "Cooperación": 0.07356321837677368
+      },
+      "contribuciones": {
+        "Nc.Top": 0.11581997955527586,
+        "Nc.A": 0.06053531221747479,
+        "Nc.B": 0.007994766746884416,
+        "AP": 0.0,
+        "DPC": 0.06735361370123785,
+        "Fr.A": 0.18487402262339792,
+        "Fr.B": 0.046256083089896205,
+        "Cohesión": 0.003035230356171591,
+        "Cooperación": 0.022068965513032102
+      },
+      "categoria_por_ig": "B por IG",
+      "siguiente": {
+        "target": "A",
+        "gap": 0.13441764439260284,
+        "threshold": 0.6423556181959735
+      },
+      "alertas": [
+        "AP en cero",
+        "TOP bajo frente al área"
+      ],
+      "ruta": {
+        "headline": "Ruta hacia A con cierre de brechas selectivas",
+        "action": "Combinar crecimiento en Nuevo Conocimiento, AP/DPC y Formación Tipo A con validación de candados.",
+        "alerts": [
+          "AP en cero",
+          "TOP bajo frente al área"
+        ],
+        "gaps": [
+          "diseñar productos verificables de apropiación social con evidencia, actores externos y trazabilidad",
+          "priorizar productos TOP/A, especialmente artículos de mayor visibilidad y libros/capítulos cuando el modelo los reconozca",
+          "incrementar cohesión mediante coautorías internas, productos colectivos y proyectos compartidos"
+        ],
+        "top_contributors": [
+          {
+            "indicator": "Formación Tipo A",
+            "value": 0.1849
+          },
+          {
+            "indicator": "Nuevo conocimiento TOP",
+            "value": 0.1158
+          },
+          {
+            "indicator": "Divulgación pública de la ciencia",
+            "value": 0.0674
+          }
+        ]
+      },
+      "sum_productos": 154
+    },
+    {
+      "id": "gicofing",
+      "nombre": "Contabilidad, Finanzas y Gestión Pública",
+      "nombre_corto": "GICOFING",
+      "director": "CARLOS AUGUSTO RINCON SOTO",
+      "categoria": "C",
+      "ig": 0.2612239462327535,
+      "fuente": "10. GICOFING_ indicador productos.pdf",
+      "vals": {
+        "Nc.Top": 80.11883557471354,
+        "Nc.A": 405.3784543284029,
+        "Nc.B": 219.6181529441696,
+        "AP": 0,
+        "DPC": 2615.4925994390246,
+        "Fr.A": 0,
+        "Fr.B": 522.9876395616832,
+        "Cohesión": 0.268292683,
+        "Cooperación": 0.756097561
+      },
+      "productos": {
+        "Nc.Top": 1,
+        "Nc.A": 15,
+        "Nc.B": 22,
+        "AP": 0,
+        "DPC": 43,
+        "Fr.A": 0,
+        "Fr.B": 38
+      },
+      "indices": {
+        "Nc.Top": 0.012521078870840634,
+        "Nc.A": 0.04103886923264618,
+        "Nc.B": 0.04326309532407403,
+        "AP": 0.0,
+        "DPC": 0.1060947929011709,
+        "Fr.A": 0.0,
+        "Fr.B": 0.11054108546211433,
+        "Cohesión": 0.04580606783038551,
+        "Cooperación": 0.0782169890662684
+      },
+      "contribuciones": {
+        "Nc.Top": 0.046327991822110344,
+        "Nc.A": 0.0943893992350862,
+        "Nc.B": 0.017305238129629613,
+        "AP": 0.0,
+        "DPC": 0.05304739645058545,
+        "Fr.A": 0.0,
+        "Fr.B": 0.022108217092422867,
+        "Cohesión": 0.004580606783038551,
+        "Cooperación": 0.023465096719880518
+      },
+      "categoria_por_ig": "C por IG",
+      "siguiente": {
+        "target": "B",
+        "gap": 0.06353615839744692,
+        "threshold": 0.32476010463020044
+      },
+      "alertas": [
+        "AP en cero",
+        "Formación Tipo A en cero",
+        "TOP bajo frente al área"
+      ],
+      "ruta": {
+        "headline": "Ruta hacia B con acciones de impacto rápido y validación de habilitantes",
+        "action": "Asegurar candados, fortalecer TOP/A y resolver vacíos en AP o Formación Tipo A.",
+        "alerts": [
+          "AP en cero",
+          "Formación Tipo A en cero",
+          "TOP bajo frente al área"
+        ],
+        "gaps": [
+          "diseñar productos verificables de apropiación social con evidencia, actores externos y trazabilidad",
+          "activar Formación Tipo A mediante tesis doctorales, acompañamientos posgraduales y articulación con proyectos",
+          "priorizar productos TOP/A, especialmente artículos de mayor visibilidad y libros/capítulos cuando el modelo los reconozca"
+        ],
+        "top_contributors": [
+          {
+            "indicator": "Nuevo conocimiento Tipo A",
+            "value": 0.0944
+          },
+          {
+            "indicator": "Divulgación pública de la ciencia",
+            "value": 0.053
+          },
+          {
+            "indicator": "Nuevo conocimiento TOP",
+            "value": 0.0463
+          }
+        ]
+      },
+      "sum_productos": 119
+    },
+    {
+      "id": "marketing",
+      "nombre": "Grupo de Investigación en Marketing",
+      "nombre_corto": "Marketing",
+      "director": "HECTOR AUGUSTO RODRIGUEZ OREJUELA",
+      "categoria": "A1",
+      "ig": 1.4697479817744796,
+      "fuente": "11.Marketing_ indicador productos..pdf",
+      "vals": {
+        "Nc.Top": 1852.7187184490076,
+        "Nc.A": 781.688729230908,
+        "Nc.B": 306.3601801605761,
+        "AP": 0,
+        "DPC": 2317.040711640395,
+        "Fr.A": 291.7144908703273,
+        "Fr.B": 504.4053094350992,
+        "Cohesión": 0.66442953,
+        "Cooperación": 0.825503356
+      },
+      "productos": {
+        "Nc.Top": 22,
+        "Nc.A": 35,
+        "Nc.B": 61,
+        "AP": 0,
+        "DPC": 32,
+        "Fr.A": 1,
+        "Fr.B": 37
+      },
+      "indices": {
+        "Nc.Top": 0.28954536137198156,
+        "Nc.A": 0.07913499397171327,
+        "Nc.B": 0.06035061082203389,
+        "AP": 0.0,
+        "DPC": 0.09398839610473167,
+        "Fr.A": 0.0869995400580696,
+        "Fr.B": 0.10661343825360765,
+        "Cohesión": 0.1134391880515473,
+        "Cooperación": 0.085396898893607
+      },
+      "contribuciones": {
+        "Nc.Top": 1.0713178370763319,
+        "Nc.A": 0.1820104861349405,
+        "Nc.B": 0.024140244328813558,
+        "AP": 0.0,
+        "DPC": 0.046994198052365835,
+        "Fr.A": 0.0869995400580696,
+        "Fr.B": 0.021322687650721532,
+        "Cohesión": 0.01134391880515473,
+        "Cooperación": 0.0256190696680821
+      },
+      "categoria_por_ig": "A1 por IG",
+      "siguiente": {
+        "target": "Sostener A1",
+        "gap": 0,
+        "threshold": 1.166397153232658
+      },
+      "alertas": [
+        "AP en cero"
+      ],
+      "ruta": {
+        "headline": "Sostener liderazgo y balancear portafolio",
+        "action": "Mantener producción TOP, blindar evidencias y cerrar AP en cero para aumentar sostenibilidad del resultado.",
+        "alerts": [
+          "AP en cero"
+        ],
+        "gaps": [
+          "diseñar productos verificables de apropiación social con evidencia, actores externos y trazabilidad"
+        ],
+        "top_contributors": [
+          {
+            "indicator": "Nuevo conocimiento TOP",
+            "value": 1.0713
+          },
+          {
+            "indicator": "Nuevo conocimiento Tipo A",
+            "value": 0.182
+          },
+          {
+            "indicator": "Formación Tipo A",
+            "value": 0.087
+          }
+        ]
+      },
+      "sum_productos": 188
+    }
+  ],
+  "summary": {
+    "n_groups": 11,
+    "cat_counts": {
+      "A1": 1,
+      "A": 3,
+      "B": 2,
+      "C": 3,
+      "00": 2
+    },
+    "mean_ig": 0.7323751571451239,
+    "median_ig": 0.5552876318636626,
+    "ap_zero": 10,
+    "fra_zero": 4,
+    "zero_cat": 2,
+    "top_group": "Marketing",
+    "top_ig": 1.4697479817744796,
+    "lowest_group": "GIDEI",
+    "lowest_ig": 0.20008516021537293
+  },
+  "routes": [
+    {
+      "frente": "F1. Apropiación social con evidencia",
+      "prioridad": "Crítica",
+      "hallazgo": "10 de 11 grupos registran AP en cero.",
+      "acciones": [
+        "Diseñar una cartera común de productos AP con aliados externos.",
+        "Estandarizar soportes: actores, evidencias, circulación, trazabilidad y validación.",
+        "Priorizar grupos A/A1 para balance estratégico y grupos B/C/00 para cerrar candados."
+      ],
+      "grupos": [
+        "Calidad",
+        "Generación de Valor Económico",
+        "GYEPRO",
+        "Humanismo",
+        "Turismo",
+        "GIDEI",
+        "Previsión",
+        "Nuevo Pensamiento",
+        "GICOFING",
+        "Marketing"
+      ]
+    },
+    {
+      "frente": "F2. Formación Tipo A",
+      "prioridad": "Alta",
+      "hallazgo": "4 grupos presentan Formación Tipo A en cero.",
+      "acciones": [
+        "Activar tesis doctorales y acompañamientos de alto nivel conectados con proyectos.",
+        "Relacionar formación con líneas del grupo y productos verificables.",
+        "Hacer seguimiento semestral a sustentaciones, direcciones y soportes."
+      ],
+      "grupos": [
+        "Generación de Valor Económico",
+        "Turismo",
+        "GIDEI",
+        "GICOFING"
+      ]
+    },
+    {
+      "frente": "F3. Nuevo conocimiento TOP y Tipo A",
+      "prioridad": "Alta",
+      "hallazgo": "La brecha hacia A y A1 depende en gran medida de productos TOP/A y su calidad relativa.",
+      "acciones": [
+        "Crear agenda editorial por grupo con metas WOS/Scopus y productos de alta visibilidad.",
+        "Seleccionar productos con mejor retorno marginal según simulador.",
+        "Promover coautorías internas y externas para elevar calidad y colaboración."
+      ],
+      "grupos": [
+        "Calidad",
+        "Generación de Valor Económico",
+        "GYEPRO",
+        "Previsión",
+        "Nuevo Pensamiento",
+        "GICOFING",
+        "GIDEI"
+      ]
+    },
+    {
+      "frente": "F4. Candados de categoría y datos habilitantes",
+      "prioridad": "Crítica",
+      "hallazgo": "Hay grupos con IG suficiente para una categoría superior, pero con categoría oficial inferior o no obtenida.",
+      "acciones": [
+        "Validar investigador habilitante, edad, cohesión, formación y requisitos de categoría.",
+        "Mantener una matriz de soporte por grupo y por condición.",
+        "Revisar casos de Turismo, GIDEI y Generación de Valor Económico con foco en requisitos habilitantes."
+      ],
+      "grupos": [
+        "Turismo",
+        "GIDEI",
+        "Generación de Valor Económico",
+        "Humanismo"
+      ]
+    },
+    {
+      "frente": "F5. Gobernanza de datos y seguimiento",
+      "prioridad": "Media-alta",
+      "hallazgo": "La planeación mejora cuando cada producto tiene responsable, soporte y ventana de observación.",
+      "acciones": [
+        "Crear tablero de seguimiento trimestral por producto, indicador y soporte.",
+        "Usar nomenclatura única de productos y responsables.",
+        "Actualizar dashboard tras cada corte interno de evidencias."
+      ],
+      "grupos": [
+        "Todos los grupos"
+      ]
+    }
+  ],
+  "notes": [
+    "La categoría oficial proviene del reporte de MinCiencias cargado por grupo.",
+    "La categoría por IG es una lectura técnica del valor del Indicador de Grupo frente a los umbrales del área; no reemplaza los candados de clasificación.",
+    "Las rutas son recomendaciones analíticas para planeación interna y deben verificarse con evidencias, responsables y soportes institucionales."
+  ]
+}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const groups = DATA.groups;
+const display = DATA.display;
+const indicators = DATA.indicadores;
+const maxIG = Math.max(...groups.map(g=>g.ig));
+const catNames = {'A1':'A1','A':'A','B':'B','C':'C','00':'Sin categoría'};
+function fmt(n,d=3){return Number(n).toLocaleString('es-CO',{maximumFractionDigits:d,minimumFractionDigits:d})}
+function fmt0(n){return Number(n).toLocaleString('es-CO',{maximumFractionDigits:0})}
+function catClass(c){return 'cat-'+c.replace('00','00')}
+function filtered(){const cat=document.getElementById('catFilter').value;const s=document.getElementById('search').value.toLowerCase();return groups.filter(g=>(cat==='all'||g.categoria===cat)&&(g.nombre.toLowerCase().includes(s)||g.director.toLowerCase().includes(s)||g.nombre_corto.toLowerCase().includes(s)))}
+function heatColor(v){let x=Math.max(0,Math.min(1,v/0.35)); const r=Math.round(239-(100*x)), gg=Math.round(68+(120*x)), b=Math.round(68+(120*x)); return `rgb(${r},${gg},${b})`}
+function renderKpis(gs){const s=DATA.summary; document.getElementById('kpis').innerHTML = [
+  ['Grupos analizados',s.n_groups,'Portafolio completo cargado'],['IG promedio',fmt(s.mean_ig),'Mediana: '+fmt(s.median_ig)],['A1 + A',s.cat_counts.A1+s.cat_counts.A,'Grupos en alta clasificación'],['B + C',s.cat_counts.B+s.cat_counts.C,'Grupos con ruta de ascenso'],['Sin categoría',s.cat_counts['00'],'Requieren revisión de candados'],['AP en cero',s.ap_zero,'Brecha transversal más relevante']
+].map(k=>`<div class="card kpi"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="note">${k[2]}</div></div>`).join('');}
+function renderRanking(gs){const sorted=[...gs].sort((a,b)=>b.ig-a.ig);document.getElementById('ranking').innerHTML=sorted.map(g=>`<div class="barrow"><div class="barlabel"><span class="badge ${catClass(g.categoria)}">${catNames[g.categoria]}</span> ${g.nombre_corto}</div><div class="bartrack"><div class="bar" style="width:${Math.max(3,g.ig/maxIG*100)}%"></div></div><div class="barvalue">${fmt(g.ig)}</div></div>`).join('');}
+function renderCats(){const total=groups.length;const colors={'A1':'#102a43','A':'#2563eb','B':'#0f766e','C':'#f59e0b','00':'#ef4444'};document.getElementById('cats').innerHTML=Object.entries(DATA.summary.cat_counts).map(([c,n])=>`<div class="barrow" style="grid-template-columns:90px 1fr 45px"><div class="barlabel">${catNames[c]}</div><div class="bartrack"><div class="bar" style="width:${n/total*100}%;background:${colors[c]}"></div></div><div class="barvalue">${n}</div></div>`).join('')}
+function renderNarrative(){document.getElementById('resultNote').textContent = `Corte consolidado: ${DATA.generated_at}`;document.getElementById('narrative').innerHTML=`<p>El portafolio muestra una base sólida: ${DATA.summary.cat_counts.A1+DATA.summary.cat_counts.A} grupos están en A1 o A, mientras ${DATA.summary.cat_counts.B+DATA.summary.cat_counts.C} grupos requieren una ruta de ascenso gradual.</p><p>El resultado más fuerte corresponde a <b>${DATA.summary.top_group}</b> con IG ${fmt(DATA.summary.top_ig)}. La brecha estructural más clara es Apropiación Social: ${DATA.summary.ap_zero} grupos registran AP en cero.</p><p>Dos grupos no obtuvieron categoría, pero sus lecturas son distintas: Turismo presenta IG alto con candados críticos; GIDEI requiere consolidar base de TOP, Formación Tipo A y evidencias.</p>`}
+function renderHeatmap(gs){let html='<tr><th>Grupo</th><th>Cat.</th>'+indicators.map(i=>`<th>${i}</th>`).join('')+'</tr>';html+=gs.sort((a,b)=>b.ig-a.ig).map(g=>`<tr><td><b>${g.nombre_corto}</b><br><span style="color:#64748b">IG ${fmt(g.ig)}</span></td><td><span class="badge ${catClass(g.categoria)}">${catNames[g.categoria]}</span></td>`+indicators.map(i=>`<td><div class="cell" title="${display[i]}: ${fmt(g.indices[i],4)}" style="background:${heatColor(g.indices[i])}">${fmt(g.indices[i],2)}</div></td>`).join('')+'</tr>').join('');document.getElementById('heatmap').innerHTML=html;}
+function renderRoutes(){document.getElementById('routes').innerHTML=DATA.routes.map(r=>`<article class="card route"><div class="priority">${r.prioridad}</div><h3>${r.frente}</h3><p><b>Hallazgo:</b> ${r.hallazgo}</p><ul>${r.acciones.map(a=>`<li>${a}</li>`).join('')}</ul><div>${r.grupos.slice(0,4).map(g=>`<span class="pill">${g}</span>`).join('')}${r.grupos.length>4?`<span class="pill">+${r.grupos.length-4} más</span>`:''}</div></article>`).join('')}
+function renderGroupCards(gs){document.getElementById('groupCards').innerHTML=gs.sort((a,b)=>b.ig-a.ig).map(g=>`<article class="card gcard"><div class="ghead"><div><div class="gname">${g.nombre_corto}</div><div class="dir">${g.director}</div></div><span class="badge ${catClass(g.categoria)}">${catNames[g.categoria]}</span></div><div class="gmetric"><div class="metricbox"><span>IG oficial</span><b>${fmt(g.ig)}</b></div><div class="metricbox"><span>Lectura por IG</span><b style="font-size:14px">${g.categoria_por_ig}</b></div></div><div class="compare"><div class="mini"><span class="priority">Siguiente meta</span><br><strong>${g.siguiente.target}</strong><br><span style="color:#64748b">Brecha IG: ${fmt(g.siguiente.gap)}</span></div><div class="mini"><span class="priority">Productos cargados</span><br><strong>${fmt0(g.sum_productos)}</strong><br><span style="color:#64748b">según reporte</span></div></div><p style="font-size:13px;color:#334155;line-height:1.45"><b>${g.ruta.headline}.</b> ${g.ruta.action}</p>${g.alertas.length?g.alertas.map(a=>`<div class="alert">⚠️ <span>${a}</span></div>`).join(''):`<div class="alert good">✓ Sin alertas críticas automáticas</div>`}<div style="margin-top:10px">${g.ruta.top_contributors.map(x=>`<span class="pill">${x.indicator}: ${fmt(x.value)}</span>`).join('')}</div></article>`).join('')}
+function renderTable(gs){let html='<tr><th>Grupo</th><th>Director</th><th>Categoría</th><th>IG</th><th>Categoría por IG</th><th>Meta</th><th>Alertas</th><th>Ruta</th></tr>';html+=gs.sort((a,b)=>b.ig-a.ig).map(g=>`<tr><td><b>${g.nombre_corto}</b></td><td>${g.director}</td><td><span class="badge ${catClass(g.categoria)}">${catNames[g.categoria]}</span></td><td>${fmt(g.ig)}</td><td>${g.categoria_por_ig}</td><td>${g.siguiente.target}</td><td>${g.alertas.join('; ')}</td><td>${g.ruta.headline}</td></tr>`).join('');document.getElementById('table').innerHTML=html}
+function render(){const gs=filtered();renderKpis(gs);renderRanking(gs);renderCats();renderNarrative();renderHeatmap(gs);renderRoutes();renderGroupCards(gs);renderTable(gs)}
+render();
+</script>
+</body>
+</html>
